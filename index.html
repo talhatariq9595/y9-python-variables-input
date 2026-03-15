@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Coding Practice – Year 9</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Source+Code+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --surface: #ffffff;
+    --primary: #2d6a9f;
+    --primary-light: #ddeeff;
+    --accent: #e07b39;
+    --accent-light: #fff0e6;
+    --green: #2e7d32;
+    --green-light: #e8f5e9;
+    --purple: #6a3d9f;
+    --purple-light: #f0eaff;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --yellow: #f39c12;
+    --yellow-light: #fff8e1;
+    --text: #1a1a2e;
+    --muted: #5a5a7a;
+    --border: #d0cce0;
+    --shadow: 0 4px 16px rgba(44,44,80,0.10);
+    --radius: 14px;
+
+    /* Code colors */
+    --kw: #d04e00;        /* keywords: print, input */
+    --str: #2e7d32;       /* strings */
+    --var: #1a237e;       /* variables */
+    --op: #6a3d9f;        /* operators = */
+    --punc: #555;         /* punctuation */
+    --num: #0277bd;       /* numbers */
+    --comment: #888;      /* comments */
+    --fn: #b71c1c;        /* function call */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #2d6a9f 0%, #1a3a5c 100%);
+    color: white;
+    padding: 32px 24px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  header .badge { display:inline-block; background:rgba(255,255,255,0.2); border-radius:20px; padding:4px 16px; font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; }
+  header h1 { font-size: clamp(1.6rem,4vw,2.4rem); font-weight:900; margin-bottom:6px; }
+  header p { font-size: 1rem; opacity:.85; }
+  .lesson-meta { display:flex; justify-content:center; gap:24px; margin-top:18px; flex-wrap:wrap; }
+  .lesson-meta span { background:rgba(255,255,255,0.15); border-radius:10px; padding:6px 16px; font-size:.9rem; font-weight:700; }
+
+  /* ── LAYOUT ── */
+  main { max-width: 860px; margin: 0 auto; padding: 28px 16px 60px; }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin: 40px 0 16px;
+  }
+  .section-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 1.35rem; font-weight: 900; }
+  .section-header .tag {
+    font-size: .75rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .8px; padding: 3px 10px; border-radius: 8px;
+    margin-left: auto; white-space: nowrap;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    border-left: 5px solid transparent;
+  }
+
+  /* ── LEARNING OBJECTIVES ── */
+  .obj-card { border-left-color: var(--primary); background: var(--primary-light); }
+  .obj-list { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+  .obj-list li { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; }
+  .obj-list li::before { content: '✅'; font-size: 1rem; flex-shrink:0; }
+
+  /* ── DEFINITION BOX ── */
+  .def-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 14px; margin-top: 10px; }
+  .def-item {
+    border-radius: 12px; padding: 14px 16px;
+    border-top: 4px solid;
+  }
+  .def-item h4 { font-size: .8rem; text-transform: uppercase; letter-spacing:.8px; font-weight:800; margin-bottom:4px; }
+  .def-item p { font-size: .95rem; font-weight: 600; }
+  .def-a { background:#e8f5e9; border-color:#2e7d32; }
+  .def-b { background:#fff8e1; border-color:#f39c12; }
+  .def-c { background:#f0eaff; border-color:#6a3d9f; }
+  .def-d { background:#ddeeff; border-color:#2d6a9f; }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: #1e1e2e;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: .95rem;
+    line-height: 1.8;
+    overflow-x: auto;
+    margin: 10px 0;
+    color: #cdd6f4;
+  }
+  .code-block .line { display: block; }
+  .kw  { color: #fab387; font-weight: 700; }   /* print, input */
+  .str { color: #a6e3a1; }                       /* strings */
+  .var { color: #89b4fa; }                       /* variables */
+  .op  { color: #cba6f7; font-weight: 700; }    /* = */
+  .punc{ color: #94e2d5; }                       /* () , */
+  .num { color: #f38ba8; }                       /* numbers */
+  .cmt { color: #6c7086; font-style: italic; }  /* comments */
+  .err { color: #f38ba8; text-decoration: underline wavy #f38ba8; background: rgba(243,139,168,0.12); border-radius:3px; }
+
+  /* ── QUESTION / TASK ── */
+  .q-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    font-weight: 900; font-size: .9rem; flex-shrink: 0;
+    margin-right: 8px;
+  }
+  .q-title { display: flex; align-items: center; font-weight: 800; font-size: 1rem; margin-bottom: 10px; }
+
+  /* ── FILL IN BLANK ── */
+  .blank {
+    display: inline-block;
+    min-width: 100px;
+    border-bottom: 3px solid var(--primary);
+    font-family: 'Source Code Pro', monospace;
+    font-size: .95rem;
+    color: var(--primary);
+    font-weight: 700;
+    padding: 0 6px;
+    background: #ddeeff;
+    border-radius: 4px;
+    cursor: text;
+    outline: none;
+  }
+  .blank:focus { border-color: var(--accent); background: #fff0e6; }
+
+  /* ── INPUT / TEXTAREA ── */
+  .ans-input {
+    width: 100%; border: 2.5px solid var(--border);
+    border-radius: 10px; padding: 10px 14px;
+    font-family: 'Nunito', sans-serif; font-size: 1rem;
+    color: var(--text); background: #fafafa;
+    resize: vertical; transition: border .2s;
+  }
+  .ans-input:focus { outline: none; border-color: var(--primary); background: #fff; }
+
+  .code-input {
+    width: 100%; border: 2.5px solid var(--border);
+    border-radius: 10px; padding: 12px 16px;
+    font-family: 'Source Code Pro', monospace; font-size: .95rem;
+    color: #1e1e2e; background: #f8f8ff;
+    resize: vertical; transition: border .2s; min-height: 90px;
+  }
+  .code-input:focus { outline: none; border-color: var(--purple); background: #fff; }
+
+  /* ── BTN ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 20px; border-radius: 10px; border: none;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .95rem;
+    cursor: pointer; transition: all .18s;
+  }
+  .btn-check { background: var(--green); color: white; }
+  .btn-check:hover { background: #1b5e20; transform: translateY(-1px); }
+  .btn-reveal { background: var(--accent); color: white; }
+  .btn-reveal:hover { background: #c0621a; }
+  .btn-reset { background: #eee; color: #555; font-size: .85rem; padding: 7px 14px; }
+  .btn-reset:hover { background: #ddd; }
+
+  /* ── FEEDBACK ── */
+  .feedback {
+    display: none; border-radius: 10px; padding: 10px 16px;
+    margin-top: 10px; font-weight: 700; font-size: .95rem;
+  }
+  .feedback.correct { background: var(--green-light); color: var(--green); border: 2px solid #a5d6a7; display: block; }
+  .feedback.wrong   { background: var(--red-light);   color: var(--red);   border: 2px solid #ef9a9a; display: block; }
+  .feedback.info    { background: var(--primary-light); color: var(--primary); border: 2px solid #90caf9; display: block; }
+
+  /* ── HINGE MCQ ── */
+  .mcq-options { display: grid; gap: 10px; margin-top: 12px; }
+  .mcq-btn {
+    text-align: left; padding: 12px 18px; border-radius: 10px;
+    border: 2.5px solid var(--border); background: #fafafa;
+    font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all .18s; display: flex; align-items: center; gap: 12px;
+  }
+  .mcq-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+  .mcq-btn.correct-ans { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  .mcq-btn.wrong-ans   { border-color: var(--red);   background: var(--red-light);   color: var(--red); }
+  .mcq-btn .letter {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--primary-light);
+    color: var(--primary); font-weight: 900; font-size: .9rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .mcq-btn.correct-ans .letter { background: var(--green); color: white; }
+  .mcq-btn.wrong-ans   .letter { background: var(--red);   color: white; }
+
+  /* ── ERROR FINDING ── */
+  .error-code-wrap { position: relative; }
+  .error-hint { font-size: .85rem; color: var(--muted); margin-top: 6px; font-style: italic; }
+  .error-count-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--red-light); border: 2px solid #ef9a9a;
+    border-radius: 8px; padding: 4px 12px; font-weight: 800; font-size: .9rem; color: var(--red);
+    margin-bottom: 8px;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; }
+  .checklist input[type=checkbox] {
+    width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px;
+    accent-color: var(--green); cursor: pointer;
+  }
+  .checklist label { font-weight: 600; cursor: pointer; }
+
+  /* ── SCENARIO BADGE ── */
+  .scenario-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--yellow-light); border: 2px solid var(--yellow);
+    border-radius: 10px; padding: 8px 16px; font-weight: 800; font-size: .95rem;
+    color: #7b4f00; margin-bottom: 12px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap { background: #e0e0e0; border-radius: 10px; height: 10px; margin: 8px 0; overflow: hidden; }
+  .progress-bar { height: 100%; border-radius: 10px; background: linear-gradient(90deg,#2e7d32,#81c784); transition: width .4s; }
+
+  /* ── IMAGE ── */
+  .lesson-img {
+    border-radius: 12px; width: 100%; max-height: 220px;
+    object-fit: cover; display: block; margin: 10px 0;
+  }
+  .img-caption { text-align: center; font-size: .82rem; color: var(--muted); margin-top: 4px; }
+
+  /* SVG illustrations inline */
+  .illus { display: block; margin: 0 auto 10px; }
+
+  /* ── TIMER ── */
+  .timer-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-light); border: 2px solid var(--accent);
+    border-radius: 20px; padding: 5px 16px; font-weight: 800; font-size: .9rem; color: #7b3800;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 24px; font-size: .85rem;
+    color: var(--muted); border-top: 2px solid var(--border); background: white;
+  }
+
+  /* colour-coded keyword legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    background: #1e1e2e; border-radius: 8px; padding: 4px 12px;
+    font-family: 'Source Code Pro', monospace; font-size: .85rem;
+  }
+
+  /* separator */
+  .sep { border: none; border-top: 2.5px dashed var(--border); margin: 32px 0; }
+
+  /* Task section coloring */
+  .starter-section .card  { border-left-color: var(--yellow); }
+  .starter-section .section-icon { background: var(--yellow-light); }
+  .starter-section .section-header h2 { color: #7b4f00; }
+
+  .practice-section .card  { border-left-color: var(--primary); }
+  .practice-section .section-icon { background: var(--primary-light); }
+
+  .hinge-section .card  { border-left-color: var(--purple); }
+  .hinge-section .section-icon { background: var(--purple-light); }
+  .hinge-section .section-header h2 { color: var(--purple); }
+
+  .error-section .card  { border-left-color: var(--red); }
+  .error-section .section-icon { background: var(--red-light); }
+  .error-section .section-header h2 { color: var(--red); }
+
+  .world-section .card  { border-left-color: var(--accent); }
+  .world-section .section-icon { background: var(--accent-light); }
+  .world-section .section-header h2 { color: var(--accent); }
+
+  .plenary-section .card  { border-left-color: var(--green); }
+  .plenary-section .section-icon { background: var(--green-light); }
+  .plenary-section .section-header h2 { color: var(--green); }
+
+  @media (max-width:600px) {
+    .def-grid { grid-template-columns: 1fr 1fr; }
+    main { padding: 16px 10px 50px; }
+    .card { padding: 16px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ STUDENT NAME BANNER ══ -->
+<div id="name-banner" style="background:#1a3a5c;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;">
+  <label style="color:white;font-weight:800;font-size:1rem;white-space:nowrap;">👤 Your Name:</label>
+  <input id="student-name" type="text" placeholder="Type your full name here before you start..."
+    style="flex:1;min-width:220px;max-width:380px;padding:9px 16px;border-radius:10px;border:2.5px solid #89b4fa;
+    font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;background:#fff;color:#1a1a2e;"
+    oninput="updateNameTag()">
+  <span id="name-tag" style="color:#a6e3a1;font-weight:800;font-size:.95rem;min-width:140px;"></span>
+</div>
+
+<!-- ════════════════════════════════════ HEADER ════════════════════════════════════ -->
+<header>
+  <div class="badge">KS3 · Year 9 · Computer Science</div>
+  <h1>🐍 Python Coding Practice</h1>
+  <p>Print Statements · Variables · The Input Function</p>
+  <div class="lesson-meta">
+    <span>⏱ 60-minute lesson</span>
+    <span>📚 No prior data types needed</span>
+    <span>💻 Hands-on coding</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ════════════════ LEARNING OBJECTIVES ════════════════ -->
+<div class="section-header">
+  <div class="section-icon" style="background:#ddeeff;">🎯</div>
+  <h2 style="color:var(--primary)">Learning Objectives</h2>
+</div>
+<div class="card obj-card">
+  <p style="font-weight:700;margin-bottom:6px;">By the end of this lesson, I can…</p>
+  <ul class="obj-list">
+    <li>Use the <strong>print()</strong> function to display output on the screen</li>
+    <li>Store information in a <strong>variable</strong> using the <strong>assignment operator (=)</strong></li>
+    <li>Use <strong>input()</strong> to collect information from a user</li>
+    <li>Print <strong>multiple values</strong> together using commas inside print()</li>
+    <li><strong>Spot and fix errors</strong> in simple Python programs</li>
+  </ul>
+</div>
+
+<!-- ════════════════ COLOUR CODE KEY ════════════════ -->
+<div class="card" style="border-left-color:#888; margin-bottom:10px;">
+  <p style="font-weight:800;margin-bottom:10px;">🎨 Colour Code Key — used throughout this sheet</p>
+  <div class="legend">
+    <div class="legend-item"><span class="kw">orange</span><span style="color:#aaa">=</span><span style="color:#aaa">keywords (print / input)</span></div>
+    <div class="legend-item"><span class="str">"green"</span><span style="color:#aaa">=</span><span style="color:#aaa">text strings</span></div>
+    <div class="legend-item"><span class="var">blue</span><span style="color:#aaa">=</span><span style="color:#aaa">variable names</span></div>
+    <div class="legend-item"><span class="op">purple =</span><span style="color:#aaa">assignment operator</span></div>
+    <div class="legend-item"><span class="punc">teal ( )</span><span style="color:#aaa">=</span><span style="color:#aaa">brackets & commas</span></div>
+    <div class="legend-item"><span class="cmt"># grey</span><span style="color:#aaa">=</span><span style="color:#aaa">comments</span></div>
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- ═══════════════════════════════════════════════════════════
+     STARTER – DO NOW
+══════════════════════════════════════════════════════════════ -->
+<div class="starter-section">
+  <div class="section-header">
+    <div class="section-icon">⚡</div>
+    <h2>Starter – Do Now!</h2>
+    <div class="tag" style="background:var(--yellow-light);color:#7b4f00;">~8 mins</div>
+  </div>
+
+  <!-- definitions -->
+  <div class="card">
+    <p style="font-weight:800;margin-bottom:12px;">📖 Key Definitions — read these first!</p>
+    <div class="def-grid">
+      <div class="def-item def-a">
+        <h4>Variable</h4>
+        <p>A named box in memory that <em>stores a value</em> so you can use it later.</p>
+      </div>
+      <div class="def-item def-b">
+        <h4>Value</h4>
+        <p>The actual <em>piece of data</em> stored inside a variable — e.g. "Alice" or 14.</p>
+      </div>
+      <div class="def-item def-c">
+        <h4>Assignment Operator</h4>
+        <p>The <strong>=</strong> symbol. It <em>puts a value into</em> a variable.</p>
+      </div>
+      <div class="def-item def-d">
+        <h4>input() Function</h4>
+        <p>Pauses the program and <em>waits for the user to type</em> something, then stores it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SVG variable diagram -->
+  <div class="card" style="border-left-color:var(--yellow);">
+    <p style="font-weight:800;margin-bottom:10px;">🖼 How a Variable Works</p>
+    <svg class="illus" width="480" height="110" viewBox="0 0 480 110" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+      <rect x="10" y="30" width="120" height="50" rx="10" fill="#89b4fa" opacity=".3" stroke="#89b4fa" stroke-width="2"/>
+      <text x="70" y="50" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#1a237e">Variable name</text>
+      <text x="70" y="68" text-anchor="middle" font-family="Source Code Pro,monospace" font-size="15" font-weight="700" fill="#1a237e">name</text>
+
+      <text x="165" y="62" text-anchor="middle" font-family="Source Code Pro,monospace" font-size="22" font-weight="900" fill="#6a3d9f">=</text>
+
+      <rect x="195" y="30" width="130" height="50" rx="10" fill="#a6e3a1" opacity=".35" stroke="#a6e3a1" stroke-width="2"/>
+      <text x="260" y="50" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#1b5e20">Value</text>
+      <text x="260" y="68" text-anchor="middle" font-family="Source Code Pro,monospace" font-size="15" font-weight="700" fill="#1b5e20">"Alice"</text>
+
+      <text x="360" y="42" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#555">← stored in memory</text>
+      <text x="360" y="60" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#555">like a labelled box 📦</text>
+    </svg>
+  </div>
+
+  <!-- Q1 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--yellow-light);color:#7b4f00;">1</span>
+      Match the definition — draw a line or write the correct letter:
+    </div>
+    <p style="font-size:.9rem;color:var(--muted);margin-bottom:12px;">Write A, B, C or D next to the correct meaning below.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <p style="font-weight:700;margin-bottom:8px;">Terms</p>
+        <p style="background:var(--green-light);border-radius:8px;padding:8px 12px;margin:4px 0;font-weight:700;">A &nbsp; Variable</p>
+        <p style="background:var(--yellow-light);border-radius:8px;padding:8px 12px;margin:4px 0;font-weight:700;">B &nbsp; Value</p>
+        <p style="background:var(--purple-light);border-radius:8px;padding:8px 12px;margin:4px 0;font-weight:700;">C &nbsp; = (Assignment)</p>
+        <p style="background:var(--primary-light);border-radius:8px;padding:8px 12px;margin:4px 0;font-weight:700;">D &nbsp; input()</p>
+      </div>
+      <div>
+        <p style="font-weight:700;margin-bottom:8px;">Meanings</p>
+        <div style="display:grid;gap:6px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input contenteditable="true" class="blank" id="m1" style="min-width:40px;max-width:48px;" oninput="checkMatch()"> 
+            <span style="font-size:.95rem;">The piece of data stored, e.g. "Sam"</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input contenteditable="true" class="blank" id="m2" style="min-width:40px;max-width:48px;" oninput="checkMatch()">
+            <span style="font-size:.95rem;">Puts a value into a named box</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input contenteditable="true" class="blank" id="m3" style="min-width:40px;max-width:48px;" oninput="checkMatch()">
+            <span style="font-size:.95rem;">Gets information typed by the user</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input contenteditable="true" class="blank" id="m4" style="min-width:40px;max-width:48px;" oninput="checkMatch()">
+            <span style="font-size:.95rem;">A named container in memory</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-check" style="margin-top:14px;" onclick="checkMatch()">✔ Check Answers</button>
+    <div class="feedback" id="fb-match"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--yellow-light);color:#7b4f00;">2</span>
+      Fill in the blanks — complete the sentence:
+    </div>
+    <p style="line-height:2.2; font-size:1rem;">
+      A <input class="blank" id="q2a" style="min-width:110px;" placeholder="???"> is like a labelled box that stores a 
+      <input class="blank" id="q2b" style="min-width:90px;" placeholder="???">. 
+      We use the <input class="blank" id="q2c" style="min-width:80px;" placeholder="???"> operator 
+      (<input class="blank" id="q2d" style="min-width:40px;" placeholder="??">) to put data into it.
+    </p>
+    <button class="btn btn-check" style="margin-top:10px;" onclick="checkQ2()">✔ Check</button>
+    <button class="btn btn-reset" style="margin-top:10px;margin-left:8px;" onclick="resetQ2()">↺ Reset</button>
+    <div class="feedback" id="fb-q2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--yellow-light);color:#7b4f00;">3</span>
+      Fill in the blank — complete the Python code line:
+    </div>
+    <div class="code-block">
+      <span class="line"><span class="cmt"># Store the user's name in a variable</span></span>
+      <span class="line"><span class="var">name</span> <span class="op">=</span> <span class="kw">input</span><span class="punc">(</span><input id="q3" class="blank" style="min-width:220px;background:#2a3a4a;color:#a6e3a1;border-bottom-color:#a6e3a1;" placeholder='type something here...'><span class="punc">)</span></span>
+    </div>
+    <button class="btn btn-check" onclick="checkQ3()">✔ Check</button>
+    <div class="feedback" id="fb-q3"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--yellow-light);color:#7b4f00;">4</span>
+      Fill in the blanks — complete the code so it prints "Hello, Alice":
+    </div>
+    <div class="code-block">
+      <span class="line"><span class="var">name</span> <span class="op">=</span> <span class="str">"Alice"</span></span>
+      <span class="line"><input id="q4a" class="blank" style="min-width:70px;background:#2a3a4a;color:#fab387;border-bottom-color:#fab387;" placeholder="???"><span class="punc">(</span><span class="str">"Hello, "</span><span class="punc">,</span> <input id="q4b" class="blank" style="min-width:70px;background:#2a3a4a;color:#89b4fa;border-bottom-color:#89b4fa;" placeholder="???"><span class="punc">)</span></span>
+    </div>
+    <button class="btn btn-check" onclick="checkQ4()">✔ Check</button>
+    <div class="feedback" id="fb-q4"></div>
+  </div>
+
+</div><!-- end starter-section -->
+
+<hr class="sep">
+
+<!-- ═══════════════════════════════════════════════════════════
+     DIRECT TEACHING REFERENCE PANEL
+══════════════════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-icon" style="background:#e8f5e9;">📘</div>
+  <h2 style="color:var(--green)">Quick Reference — Python Cheat Sheet</h2>
+  <div class="tag" style="background:var(--green-light);color:var(--green);">Keep this open!</div>
+</div>
+
+<div class="card" style="border-left-color:var(--green);">
+  <p style="font-weight:800;margin-bottom:12px;">1️⃣ Printing text</p>
+  <div class="code-block">
+    <span class="line"><span class="kw">print</span><span class="punc">(</span><span class="str">"Hello, World!"</span><span class="punc">)</span>  <span class="cmt"># displays: Hello, World!</span></span>
+  </div>
+  <p style="font-weight:800;margin:14px 0 8px;">2️⃣ Creating a variable &amp; giving it a value</p>
+  <div class="code-block">
+    <span class="line"><span class="var">age</span>  <span class="op">=</span> <span class="num">14</span>         <span class="cmt"># number value</span></span>
+    <span class="line"><span class="var">name</span> <span class="op">=</span> <span class="str">"Sam"</span>     <span class="cmt"># text value</span></span>
+  </div>
+  <p style="font-weight:800;margin:14px 0 8px;">3️⃣ Printing a variable</p>
+  <div class="code-block">
+    <span class="line"><span class="kw">print</span><span class="punc">(</span><span class="var">name</span><span class="punc">)</span>         <span class="cmt"># displays: Sam</span></span>
+  </div>
+  <p style="font-weight:800;margin:14px 0 8px;">4️⃣ Printing multiple things using a comma</p>
+  <div class="code-block">
+    <span class="line"><span class="kw">print</span><span class="punc">(</span><span class="str">"Hello,"</span><span class="punc">,</span> <span class="var">name</span><span class="punc">)</span>   <span class="cmt"># displays: Hello, Sam</span></span>
+    <span class="line"><span class="kw">print</span><span class="punc">(</span><span class="str">"You are"</span><span class="punc">,</span> <span class="var">age</span><span class="punc">,</span> <span class="str">"years old"</span><span class="punc">)</span>  <span class="cmt"># displays: You are 14 years old</span></span>
+  </div>
+  <p style="font-weight:800;margin:14px 0 8px;">5️⃣ Getting user input</p>
+  <div class="code-block">
+    <span class="line"><span class="var">name</span> <span class="op">=</span> <span class="kw">input</span><span class="punc">(</span><span class="str">"What is your name? "</span><span class="punc">)</span></span>
+    <span class="line"><span class="kw">print</span><span class="punc">(</span><span class="str">"Nice to meet you,"</span><span class="punc">,</span> <span class="var">name</span><span class="punc">)</span></span>
+  </div>
+  <div style="margin-top:12px;background:var(--yellow-light);border-radius:10px;padding:12px 16px;">
+    <p style="font-weight:800;color:#7b4f00;">💡 Remember: The comma in print() automatically adds a space between items!</p>
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- ═══════════════════════════════════════════════════════════
+     CODING PRACTICE TASKS
+══════════════════════════════════════════════════════════════ -->
+<div class="practice-section">
+  <div class="section-header">
+    <div class="section-icon">💻</div>
+    <h2>Coding Practice Tasks</h2>
+    <div class="tag" style="background:var(--primary-light);color:var(--primary);">~15 mins</div>
+  </div>
+
+  <!-- Task 1 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--primary-light);color:var(--primary);">T1</span>
+      <span>Hello, World! — Your first print</span>
+    </div>
+    <p style="margin-bottom:10px;">Type Python code that prints exactly: <strong style="color:var(--green);">Hello, World!</strong></p>
+    <textarea class="code-input" id="t1" rows="3" placeholder="Write your code here..."></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+      <button class="btn btn-check" onclick="checkT1()">✔ Check Output</button>
+      <button class="btn btn-reset" onclick="document.getElementById('t1').value='';document.getElementById('fb-t1').className='feedback'">↺ Clear</button>
+    </div>
+    <div class="feedback" id="fb-t1"></div>
+  </div>
+
+  <!-- Task 2 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--primary-light);color:var(--primary);">T2</span>
+      <span>Variable Printing</span>
+    </div>
+    <p style="margin-bottom:10px;">Look at the code below. What will it print? Write your answer in the box.</p>
+    <div class="code-block">
+      <span class="line"><span class="var">city</span>    <span class="op">=</span> <span class="str">"London"</span></span>
+      <span class="line"><span class="var">country</span> <span class="op">=</span> <span class="str">"England"</span></span>
+      <span class="line"><span class="kw">print</span><span class="punc">(</span><span class="str">"I live in"</span><span class="punc">,</span> <span class="var">city</span><span class="punc">,</span> <span class="str">"in"</span><span class="punc">,</span> <span class="var">country</span><span class="punc">)</span></span>
+    </div>
+    <p style="font-weight:700;margin:10px 0 6px;">📤 Expected output:</p>
+    <textarea class="ans-input" id="t2" rows="2" placeholder="What do you think will be printed?"></textarea>
+    <button class="btn btn-check" style="margin-top:10px;" onclick="checkT2()">✔ Check</button>
+    <div class="feedback" id="fb-t2"></div>
+  </div>
+
+  <!-- Task 3 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--primary-light);color:var(--primary);">T3</span>
+      <span>Write the code — Multiple Variables</span>
+    </div>
+    <p style="margin-bottom:10px;">Write a program that:</p>
+    <ul style="margin-left:20px;margin-bottom:12px;font-weight:600;">
+      <li>Creates a variable called <code style="background:#eee;border-radius:4px;padding:1px 6px;">pet</code> with the value <code style="background:#eee;border-radius:4px;padding:1px 6px;">"dog"</code></li>
+      <li>Creates a variable called <code style="background:#eee;border-radius:4px;padding:1px 6px;">pet_name</code> with the value <code style="background:#eee;border-radius:4px;padding:1px 6px;">"Buddy"</code></li>
+      <li>Prints: <strong style="color:var(--green);">My pet dog is called Buddy</strong> (using the variables and commas)</li>
+    </ul>
+    <textarea class="code-input" id="t3" rows="4" placeholder="Write your code here..."></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+      <button class="btn btn-check" onclick="checkT3()">✔ Check</button>
+      <button class="btn btn-reset" onclick="document.getElementById('t3').value='';document.getElementById('fb-t3').className='feedback'">↺ Clear</button>
+    </div>
+    <div class="feedback" id="fb-t3"></div>
+  </div>
+
+  <!-- Task 4 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--primary-light);color:var(--primary);">T4</span>
+      <span>Predict the Output — Comma Magic</span>
+    </div>
+    <p style="margin-bottom:10px;">What does each print statement display? Fill in the expected output boxes.</p>
+    <div class="code-block">
+      <span class="line"><span class="var">first</span>  <span class="op">=</span> <span class="str">"Ada"</span></span>
+      <span class="line"><span class="var">last</span>   <span class="op">=</span> <span class="str">"Lovelace"</span></span>
+      <span class="line"><span class="var">job</span>    <span class="op">=</span> <span class="str">"programmer"</span></span>
+      <span class="line">&nbsp;</span>
+      <span class="line"><span class="kw">print</span><span class="punc">(</span><span class="var">first</span><span class="punc">,</span> <span class="var">last</span><span class="punc">)</span>                        <span class="cmt"># Line A</span></span>
+      <span class="line"><span class="kw">print</span><span class="punc">(</span><span class="str">"Name:"</span><span class="punc">,</span> <span class="var">first</span><span class="punc">,</span> <span class="var">last</span><span class="punc">)</span>              <span class="cmt"># Line B</span></span>
+      <span class="line"><span class="kw">print</span><span class="punc">(</span><span class="var">first</span><span class="punc">,</span> <span class="str">"was a"</span><span class="punc">,</span> <span class="var">job</span><span class="punc">)</span>             <span class="cmt"># Line C</span></span>
+    </div>
+    <div style="display:grid;gap:8px;margin-top:12px;">
+      <div><label style="font-weight:700;">Line A output: </label><input type="text" class="ans-input" id="t4a" style="margin-top:4px;" placeholder="..."></div>
+      <div><label style="font-weight:700;">Line B output: </label><input type="text" class="ans-input" id="t4b" style="margin-top:4px;" placeholder="..."></div>
+      <div><label style="font-weight:700;">Line C output: </label><input type="text" class="ans-input" id="t4c" style="margin-top:4px;" placeholder="..."></div>
+    </div>
+    <button class="btn btn-check" style="margin-top:12px;" onclick="checkT4()">✔ Check All</button>
+    <div class="feedback" id="fb-t4"></div>
+  </div>
+
+</div><!-- end practice-section -->
+
+<hr class="sep">
+
+<!-- ═══════════════════════════════════════════════════════════
+     HINGE QUESTIONS
+══════════════════════════════════════════════════════════════ -->
+<div class="hinge-section">
+  <div class="section-header">
+    <div class="section-icon">🚦</div>
+    <h2>Hinge Questions</h2>
+    <div class="tag" style="background:var(--purple-light);color:var(--purple);">~8 mins</div>
+  </div>
+
+  <div class="card" style="background:var(--purple-light);">
+    <p style="font-weight:800;color:var(--purple);font-size:1rem;">🤔 These questions check your understanding — only ONE answer is correct. Think carefully!</p>
+  </div>
+
+  <!-- HQ1 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--purple-light);color:var(--purple);">H1</span>
+      What will the following code print?
+    </div>
+    <div class="code-block">
+      <span class="line"><span class="var">x</span> <span class="op">=</span> <span class="str">"5"</span></span>
+      <span class="line"><span class="kw">print</span><span class="punc">(</span><span class="str">"The answer is"</span><span class="punc">,</span> <span class="var">x</span><span class="punc">)</span></span>
+    </div>
+    <div class="mcq-options" id="hq1">
+      <button class="mcq-btn" onclick="mcq(this,'hq1','wrong')"><span class="letter">A</span>The answer is</button>
+      <button class="mcq-btn" onclick="mcq(this,'hq1','correct')"><span class="letter">B</span>The answer is 5</button>
+      <button class="mcq-btn" onclick="mcq(this,'hq1','wrong')"><span class="letter">C</span>x</button>
+      <button class="mcq-btn" onclick="mcq(this,'hq1','wrong')"><span class="letter">D</span>Error — x is not defined</button>
+    </div>
+    <div class="feedback" id="fb-hq1"></div>
+  </div>
+
+  <!-- HQ2 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--purple-light);color:var(--purple);">H2</span>
+      Which line of code correctly assigns the value "Python" to a variable called <code style="background:#eee;padding:1px 5px;border-radius:4px;">language</code>?
+    </div>
+    <div class="mcq-options" id="hq2">
+      <button class="mcq-btn" onclick="mcq(this,'hq2','wrong')"><span class="letter">A</span><span class="code-block" style="padding:6px 12px;margin:0;display:inline;">"Python" = language</span></button>
+      <button class="mcq-btn" onclick="mcq(this,'hq2','wrong')"><span class="letter">B</span><span class="code-block" style="padding:6px 12px;margin:0;display:inline;">language == "Python"</span></button>
+      <button class="mcq-btn" onclick="mcq(this,'hq2','correct')"><span class="letter">C</span><span class="code-block" style="padding:6px 12px;margin:0;display:inline;"><span class="var">language</span> <span class="op">=</span> <span class="str">"Python"</span></span></button>
+      <button class="mcq-btn" onclick="mcq(this,'hq2','wrong')"><span class="letter">D</span><span class="code-block" style="padding:6px 12px;margin:0;display:inline;">language = Python</span></button>
+    </div>
+    <div class="feedback" id="fb-hq2"></div>
+  </div>
+
+  <!-- HQ3 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--purple-light);color:var(--purple);">H3</span>
+      A student wants to ask the user for their age. Which code is correct?
+    </div>
+    <div class="mcq-options" id="hq3">
+      <button class="mcq-btn" onclick="mcq(this,'hq3','wrong')"><span class="letter">A</span><span class="code-block" style="padding:6px 12px;margin:0;display:inline;"><span class="var">age</span> <span class="op">=</span> <span class="kw">print</span><span class="punc">(</span><span class="str">"How old are you? "</span><span class="punc">)</span></span></button>
+      <button class="mcq-btn" onclick="mcq(this,'hq3','correct')"><span class="letter">B</span><span class="code-block" style="padding:6px 12px;margin:0;display:inline;"><span class="var">age</span> <span class="op">=</span> <span class="kw">input</span><span class="punc">(</span><span class="str">"How old are you? "</span><span class="punc">)</span></span></button>
+      <button class="mcq-btn" onclick="mcq(this,'hq3','wrong')"><span class="letter">C</span><span class="code-block" style="padding:6px 12px;margin:0;display:inline;"><span class="kw">input</span> <span class="op">=</span> <span class="var">age</span><span class="punc">(</span><span class="str">"How old are you? "</span><span class="punc">)</span></span></button>
+      <button class="mcq-btn" onclick="mcq(this,'hq3','wrong')"><span class="letter">D</span><span class="code-block" style="padding:6px 12px;margin:0;display:inline;"><span class="var">age</span> <span class="op">=</span> <span class="str">"How old are you?"</span></span></button>
+    </div>
+    <div class="feedback" id="fb-hq3"></div>
+  </div>
+
+  <!-- HQ4 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--purple-light);color:var(--purple);">H4</span>
+      What does the comma do inside a <code style="background:#eee;padding:1px 5px;border-radius:4px;">print()</code> function?
+    </div>
+    <div class="mcq-options" id="hq4">
+      <button class="mcq-btn" onclick="mcq(this,'hq4','wrong')"><span class="letter">A</span>It adds a new line between each item</button>
+      <button class="mcq-btn" onclick="mcq(this,'hq4','wrong')"><span class="letter">B</span>It makes the program pause</button>
+      <button class="mcq-btn" onclick="mcq(this,'hq4','correct')"><span class="letter">C</span>It separates items so they print next to each other with a space between them</button>
+      <button class="mcq-btn" onclick="mcq(this,'hq4','wrong')"><span class="letter">D</span>It stores two values in the same variable</button>
+    </div>
+    <div class="feedback" id="fb-hq4"></div>
+  </div>
+
+</div><!-- end hinge-section -->
+
+<hr class="sep">
+
+<!-- ═══════════════════════════════════════════════════════════
+     ERROR FINDING
+══════════════════════════════════════════════════════════════ -->
+<div class="error-section">
+  <div class="section-header">
+    <div class="section-icon">🐛</div>
+    <h2>Bug Hunt — Find the Errors!</h2>
+    <div class="tag" style="background:var(--red-light);color:var(--red);">~10 mins</div>
+  </div>
+
+  <div class="card" style="background:var(--red-light);">
+    <p style="font-weight:800;color:var(--red);">🔍 Each code block has at least one bug. Find it, explain it, then write the corrected code.</p>
+    <p style="color:var(--red);font-size:.9rem;margin-top:4px;">Hint: look at spelling, brackets, quotes, and variable names carefully!</p>
+  </div>
+
+  <!-- E1 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--red-light);color:var(--red);">E1</span>
+      Find the bug:
+    </div>
+    <div class="error-count-badge">🪲 1 error</div>
+    <div class="code-block">
+      <span class="line"><span class="err">Print</span><span class="punc">(</span><span class="str">"Welcome to Python!"</span><span class="punc">)</span></span>
+    </div>
+    <p class="error-hint">💡 Python is case-sensitive — check every letter!</p>
+    <div style="display:grid;gap:10px;margin-top:12px;">
+      <div><label style="font-weight:700;">❓ What is the error?</label><textarea class="ans-input" id="e1a" rows="2" style="margin-top:6px;" placeholder="Describe the bug..."></textarea></div>
+      <div><label style="font-weight:700;">✅ Write the corrected code:</label><textarea class="code-input" id="e1b" style="margin-top:6px;" rows="2" placeholder="Corrected code..."></textarea></div>
+    </div>
+    <button class="btn btn-reveal" style="margin-top:10px;" onclick="revealError('e1','Print should be print — Python keywords are all lowercase.','print(&quot;Welcome to Python!&quot;)')">👁 Show Answer</button>
+    <div class="feedback" id="fb-e1"></div>
+  </div>
+
+  <!-- E2 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--red-light);color:var(--red);">E2</span>
+      Find the bug:
+    </div>
+    <div class="error-count-badge">🪲 1 error</div>
+    <div class="code-block">
+      <span class="line"><span class="var">greeting</span> <span class="op">=</span> <span class="str">"Hello"</span></span>
+      <span class="line"><span class="kw">print</span><span class="punc">(</span><span class="str">"My greeting is:"</span><span class="punc">,</span> <span class="err">Greeting</span><span class="punc">)</span></span>
+    </div>
+    <p class="error-hint">💡 Check variable names — are they spelled exactly the same?</p>
+    <div style="display:grid;gap:10px;margin-top:12px;">
+      <div><label style="font-weight:700;">❓ What is the error?</label><textarea class="ans-input" id="e2a" rows="2" style="margin-top:6px;" placeholder="Describe the bug..."></textarea></div>
+      <div><label style="font-weight:700;">✅ Write the corrected code:</label><textarea class="code-input" id="e2b" style="margin-top:6px;" rows="3" placeholder="Corrected code..."></textarea></div>
+    </div>
+    <button class="btn btn-reveal" style="margin-top:10px;" onclick="revealError('e2','Variable name &quot;Greeting&quot; uses a capital G but was defined as &quot;greeting&quot; (lowercase g). Python is case-sensitive.','greeting = &quot;Hello&quot;\nprint(&quot;My greeting is:&quot;, greeting)')">👁 Show Answer</button>
+    <div class="feedback" id="fb-e2"></div>
+  </div>
+
+  <!-- E3 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--red-light);color:var(--red);">E3</span>
+      Find the bugs:
+    </div>
+    <div class="error-count-badge">🪲🪲 2 errors</div>
+    <div class="code-block">
+      <span class="line"><span class="var">name</span> <span class="op">=</span> <span class="kw">input</span><span class="punc">(</span><span class="str">"What is your name? "</span><span class="punc">)</span></span>
+      <span class="line"><span class="kw">print</span><span class="punc">(</span><span class="str">"Hello"</span> <span class="err">name</span><span class="punc">)</span>   <span class="cmt"># something is missing here</span></span>
+    </div>
+    <p class="error-hint">💡 How do you separate items inside print()? Look at the cheat sheet!</p>
+    <div style="display:grid;gap:10px;margin-top:12px;">
+      <div><label style="font-weight:700;">❓ What are the errors?</label><textarea class="ans-input" id="e3a" rows="3" style="margin-top:6px;" placeholder="Describe both bugs..."></textarea></div>
+      <div><label style="font-weight:700;">✅ Write the corrected code:</label><textarea class="code-input" id="e3b" style="margin-top:6px;" rows="3" placeholder="Corrected code..."></textarea></div>
+    </div>
+    <button class="btn btn-reveal" style="margin-top:10px;" onclick='revealError("e3","Missing comma between &quot;Hello&quot; and name inside print(). Also the greeting should probably have a comma: &quot;Hello,&quot;","name = input(\"What is your name? \")\nprint(\"Hello,\", name)")'>👁 Show Answer</button>
+    <div class="feedback" id="fb-e3"></div>
+  </div>
+
+  <!-- E4 -->
+  <div class="card">
+    <div class="q-title">
+      <span class="q-num" style="background:var(--red-light);color:var(--red);">E4</span>
+      Find the bug — this one is sneaky! 🕵️
+    </div>
+    <div class="error-count-badge">🪲 1 error</div>
+    <div class="code-block">
+      <span class="line"><span class="var">colour</span> <span class="op">=</span> <span class="str">"blue"</span></span>
+      <span class="line"><span class="kw">print</span><span class="punc">(</span><span class="str">"My favourite colour is"</span><span class="punc">,</span> <span class="err">color</span><span class="punc">)</span></span>
+    </div>
+    <p class="error-hint">💡 British vs American spelling could be a clue!</p>
+    <div style="display:grid;gap:10px;margin-top:12px;">
+      <div><label style="font-weight:700;">❓ What is the error?</label><textarea class="ans-input" id="e4a" rows="2" style="margin-top:6px;" placeholder="Describe the bug..."></textarea></div>
+      <div><label style="font-weight:700;">✅ Write the corrected code:</label><textarea class="code-input" id="e4b" style="margin-top:6px;" rows="3" placeholder="Corrected code..."></textarea></div>
+    </div>
+    <button class="btn btn-reveal" style="margin-top:10px;" onclick="revealError('e4','The variable was defined as &quot;colour&quot; (British spelling) but used as &quot;color&quot; (American spelling). They must match exactly.','colour = &quot;blue&quot;\nprint(&quot;My favourite colour is&quot;, colour)')">👁 Show Answer</button>
+    <div class="feedback" id="fb-e4"></div>
+  </div>
+
+</div><!-- end error-section -->
+
+<hr class="sep">
+
+<!-- ═══════════════════════════════════════════════════════════
+     WORLD PROBLEM SCENARIOS
+══════════════════════════════════════════════════════════════ -->
+<div class="world-section">
+  <div class="section-header">
+    <div class="section-icon">🌍</div>
+    <h2>Real-World Coding Challenges</h2>
+    <div class="tag" style="background:var(--accent-light);color:#7b3800;">~15 mins</div>
+  </div>
+
+  <div class="card" style="background:var(--accent-light);">
+    <p style="font-weight:800;color:#7b3800;">🌟 Use what you've learned to solve these real-world problems! Use the checklist to make sure your code is complete.</p>
+  </div>
+
+  <!-- WP1 -->
+  <div class="card">
+    <div class="scenario-badge">🏷 Scenario 1 · Party Name Badge Maker</div>
+    <div class="q-title">
+      <span class="q-num" style="background:var(--accent-light);color:#7b3800;">W1</span>
+      <span>Party Badge Generator</span>
+    </div>
+    <!-- SVG illustration -->
+    <svg width="380" height="90" viewBox="0 0 380 90" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;display:block;margin:10px 0 14px;">
+      <rect x="10" y="10" width="160" height="70" rx="14" fill="#fff0e6" stroke="#e07b39" stroke-width="2.5"/>
+      <text x="90" y="35" text-anchor="middle" font-family="Nunito,sans-serif" font-size="11" font-weight="800" fill="#7b3800">HELLO MY NAME IS</text>
+      <text x="90" y="62" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="900" fill="#e07b39">Alice</text>
+      <text x="220" y="50" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#555">← The output should look</text>
+      <text x="220" y="68" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#555">like a name badge!</text>
+    </svg>
+    <p style="margin-bottom:12px;">You are making a badge-printing program for a school event. The program should ask for someone's name and print a name badge greeting for them.</p>
+    <p style="font-weight:700;margin-bottom:6px;">Your program must produce this output <em>(using their name)</em>:</p>
+    <div class="code-block">
+      <span class="line" style="color:#cdd6f4;">--------------------------</span>
+      <span class="line" style="color:#cdd6f4;">HELLO MY NAME IS</span>
+      <span class="line" style="color:#fab387;">Alice</span>
+      <span class="line" style="color:#cdd6f4;">--------------------------</span>
+    </div>
+
+    <div style="background:var(--green-light);border:2px solid #a5d6a7;border-radius:12px;padding:14px 18px;margin:14px 0;">
+      <p style="font-weight:800;color:var(--green);margin-bottom:8px;">✅ Checklist — tick each box as you complete it:</p>
+      <ul class="checklist" id="cl1">
+        <li><input type="checkbox" id="c1a"><label for="c1a">I used <code>input()</code> to ask for the user's name and stored it in a variable</label></li>
+        <li><input type="checkbox" id="c1b"><label for="c1b">I used <code>print()</code> to display the dashes <code>--------------------------</code></label></li>
+        <li><input type="checkbox" id="c1c"><label for="c1c">I used <code>print()</code> to display <strong>HELLO MY NAME IS</strong></label></li>
+        <li><input type="checkbox" id="c1d"><label for="c1d">I used <code>print()</code> to display the variable (the user's name)</label></li>
+        <li><input type="checkbox" id="c1e"><label for="c1e">I tested my program by running it and checking the output looks right</label></li>
+      </ul>
+    </div>
+    <textarea class="code-input" id="w1" rows="8" placeholder="Write your program here..."></textarea>
+    <button class="btn btn-check" style="margin-top:10px;" onclick="revealWP('w1-fb','w1', `name = input(\"What is your name? \")\nprint(\"--------------------------\")\nprint(\"HELLO MY NAME IS\")\nprint(name)\nprint(\"--------------------------\")`)">👁 See a Model Answer</button>
+    <div class="feedback" id="w1-fb"></div>
+  </div>
+
+  <!-- WP2 -->
+  <div class="card">
+    <div class="scenario-badge">☕ Scenario 2 · Café Order System</div>
+    <div class="q-title">
+      <span class="q-num" style="background:var(--accent-light);color:#7b3800;">W2</span>
+      <span>Café Order Taker</span>
+    </div>
+    <svg width="400" height="90" viewBox="0 0 400 90" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;display:block;margin:10px 0 14px;">
+      <rect x="10" y="10" width="200" height="70" rx="12" fill="#fff8e1" stroke="#f39c12" stroke-width="2.5"/>
+      <text x="110" y="33" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12" font-weight="800" fill="#7b4f00">☕ PIXEL CAFÉ</text>
+      <text x="110" y="53" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12" font-weight="700" fill="#555">Order for: Sam</text>
+      <text x="110" y="72" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12" font-weight="700" fill="#555">Drink: hot chocolate</text>
+      <text x="230" y="48" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#555">A café receipt!</text>
+      <text x="230" y="66" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#555">🧾</text>
+    </svg>
+    <p style="margin-bottom:12px;">The Pixel Café needs an order-taking system. Write a program that asks for the customer's name and their drink choice, then prints a tidy order summary.</p>
+    <p style="font-weight:700;margin-bottom:6px;">Example output:</p>
+    <div class="code-block">
+      <span class="line" style="color:#cdd6f4;">☕ PIXEL CAFÉ — Order Summary</span>
+      <span class="line" style="color:#cdd6f4;">Order for: <span class="fab387">Sam</span></span>
+      <span class="line" style="color:#cdd6f4;">Drink: <span class="fab387">hot chocolate</span></span>
+      <span class="line" style="color:#cdd6f4;">Thank you, <span class="fab387">Sam</span>!</span>
+    </div>
+    <div style="background:var(--green-light);border:2px solid #a5d6a7;border-radius:12px;padding:14px 18px;margin:14px 0;">
+      <p style="font-weight:800;color:var(--green);margin-bottom:8px;">✅ Checklist:</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c2a"><label for="c2a">I created a variable to store the customer's <strong>name</strong> using <code>input()</code></label></li>
+        <li><input type="checkbox" id="c2b"><label for="c2b">I created a variable to store the customer's <strong>drink choice</strong> using <code>input()</code></label></li>
+        <li><input type="checkbox" id="c2c"><label for="c2c">I printed the café header: <code>☕ PIXEL CAFÉ — Order Summary</code></label></li>
+        <li><input type="checkbox" id="c2d"><label for="c2d">I printed the order details using <strong>commas</strong> to combine text and variables</label></li>
+        <li><input type="checkbox" id="c2e"><label for="c2e">I printed a thank you message that includes the customer's name</label></li>
+        <li><input type="checkbox" id="c2f"><label for="c2f">I tested the program with different names and drinks</label></li>
+      </ul>
+    </div>
+    <textarea class="code-input" id="w2" rows="8" placeholder="Write your program here..."></textarea>
+    <button class="btn btn-check" style="margin-top:10px;" onclick="revealWP('w2-fb','w2',`customer = input(\"Customer name: \")\ndrink = input(\"What drink would you like? \")\nprint(\"☕ PIXEL CAFÉ — Order Summary\")\nprint(\"Order for:\", customer)\nprint(\"Drink:\", drink)\nprint(\"Thank you,\", customer, \"!\")`)">👁 See a Model Answer</button>
+    <div class="feedback" id="w2-fb"></div>
+  </div>
+
+  <!-- WP3 -->
+  <div class="card">
+    <div class="scenario-badge">🚀 Scenario 3 · Space Mission Briefing — Challenge!</div>
+    <div class="q-title">
+      <span class="q-num" style="background:var(--accent-light);color:#7b3800;">W3</span>
+      <span>Space Mission Computer 🌟 Extension</span>
+    </div>
+    <svg width="400" height="95" viewBox="0 0 400 95" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;display:block;margin:10px 0 14px;">
+      <rect x="5" y="5" width="390" height="85" rx="14" fill="#1e1e2e" stroke="#89b4fa" stroke-width="2.5"/>
+      <text x="200" y="30" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="900" fill="#89b4fa">🚀 MISSION CONTROL — CREW BRIEFING</text>
+      <text x="200" y="52" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12" font-weight="700" fill="#cdd6f4">Astronaut: Commander Yui   Mission: Explore Mars</text>
+      <text x="200" y="72" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12" font-weight="700" fill="#a6e3a1">Good luck, Commander Yui. Safe travels! 🛸</text>
+    </svg>
+    <p style="margin-bottom:12px;">Mission Control needs a crew briefing program. The program should collect three pieces of information and display a mission briefing card.</p>
+    <p style="font-weight:700;margin-bottom:6px;">Inputs to collect:</p>
+    <ul style="margin-left:20px;margin-bottom:10px;font-weight:600;">
+      <li>The astronaut's <strong>rank</strong> (e.g. Commander)</li>
+      <li>The astronaut's <strong>name</strong></li>
+      <li>The <strong>mission name</strong> (e.g. Explore Mars)</li>
+    </ul>
+    <div style="background:var(--green-light);border:2px solid #a5d6a7;border-radius:12px;padding:14px 18px;margin:14px 0;">
+      <p style="font-weight:800;color:var(--green);margin-bottom:8px;">✅ Checklist:</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c3a"><label for="c3a">I used 3 separate <code>input()</code> calls to collect rank, name, and mission</label></li>
+        <li><input type="checkbox" id="c3b"><label for="c3b">I stored each value in a clearly-named variable</label></li>
+        <li><input type="checkbox" id="c3c"><label for="c3c">I printed the header: <code>🚀 MISSION CONTROL — CREW BRIEFING</code></label></li>
+        <li><input type="checkbox" id="c3d"><label for="c3d">I used commas in print() to combine rank and name together: <em>Commander Yui</em></label></li>
+        <li><input type="checkbox" id="c3e"><label for="c3e">I included the mission name in the output</label></li>
+        <li><input type="checkbox" id="c3f"><label for="c3f">I ended with a personalised good luck message using the astronaut's full title and name</label></li>
+      </ul>
+    </div>
+    <textarea class="code-input" id="w3" rows="10" placeholder="Write your mission briefing program here..."></textarea>
+    <button class="btn btn-check" style="margin-top:10px;" onclick="revealWP('w3-fb','w3',`rank = input(\"Enter astronaut rank: \")\nname = input(\"Enter astronaut name: \")\nmission = input(\"Enter mission name: \")\nprint(\"🚀 MISSION CONTROL — CREW BRIEFING\")\nprint(\"Astronaut:\", rank, name, \"  Mission:\", mission)\nprint(\"Good luck,\", rank, name, \". Safe travels! 🛸\")`)">👁 See a Model Answer</button>
+    <div class="feedback" id="w3-fb"></div>
+  </div>
+
+</div><!-- end world-section -->
+
+<hr class="sep">
+
+<!-- ═══════════════════════════════════════════════════════════
+     PLENARY – EXIT TICKET
+══════════════════════════════════════════════════════════════ -->
+<div class="plenary-section">
+  <div class="section-header">
+    <div class="section-icon">🎟</div>
+    <h2>Plenary — Exit Ticket</h2>
+    <div class="tag" style="background:var(--green-light);color:var(--green);">~5 mins</div>
+  </div>
+
+  <div class="card">
+    <p style="font-weight:800;margin-bottom:12px;">🚦 Traffic Light — How confident are you? Click your colour:</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+      <button class="btn" id="tl-r" style="background:#ef5350;color:white;font-size:1rem;" onclick="trafficLight('red')">🔴 I need more help</button>
+      <button class="btn" id="tl-y" style="background:#fbc02d;color:white;font-size:1rem;" onclick="trafficLight('amber')">🟡 I mostly get it</button>
+      <button class="btn" id="tl-g" style="background:#43a047;color:white;font-size:1rem;" onclick="trafficLight('green')">🟢 I've got it!</button>
+    </div>
+    <div class="feedback" id="fb-tl"></div>
+  </div>
+
+  <div class="card">
+    <p style="font-weight:800;margin-bottom:10px;">✍ In your own words, answer these three questions:</p>
+    <div style="display:grid;gap:14px;">
+      <div>
+        <label style="font-weight:700;">1. What does the <code>input()</code> function do?</label>
+        <textarea class="ans-input" rows="2" style="margin-top:6px;" placeholder="Write your answer..."></textarea>
+      </div>
+      <div>
+        <label style="font-weight:700;">2. What is the assignment operator and what does it do?</label>
+        <textarea class="ans-input" rows="2" style="margin-top:6px;" placeholder="Write your answer..."></textarea>
+      </div>
+      <div>
+        <label style="font-weight:700;">3. Write one line of code that stores "Croydon" in a variable called <code>city</code> and prints it with the text "I live in".</label>
+        <textarea class="code-input" rows="3" style="margin-top:6px;" placeholder="Write your code..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress tracker -->
+  <div class="card" style="border-left-color:var(--green);">
+    <p style="font-weight:800;margin-bottom:10px;">📊 Your Progress Today</p>
+    <div style="display:grid;gap:10px;">
+      <div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px;"><span>Starter Questions</span><span id="prog-starter">0 / 4</span></div>
+        <div class="progress-bar-wrap"><div class="progress-bar" id="pb-starter" style="width:0%"></div></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px;"><span>Hinge Questions</span><span id="prog-hinge">0 / 4</span></div>
+        <div class="progress-bar-wrap"><div class="progress-bar" id="pb-hinge" style="width:0%"></div></div>
+      </div>
+    </div>
+    <p style="margin-top:14px;font-weight:700;color:var(--green);font-size:1rem;">🌟 Great work today — keep practising Python!</p>
+  </div>
+
+</div><!-- end plenary-section -->
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SUBMIT TO TEACHER – GOOGLE FORM
+══════════════════════════════════════════════════════════════ -->
+<div style="background:linear-gradient(135deg,#1a3a5c 0%,#2d6a9f 100%);padding:32px 16px;">
+<div style="max-width:860px;margin:0 auto;">
+
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+    <div style="width:50px;height:50px;background:rgba(255,255,255,0.15);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">📤</div>
+    <div>
+      <h2 style="color:white;font-size:1.3rem;font-weight:900;">Submit Your Work to Your Teacher</h2>
+      <p style="color:rgba(255,255,255,0.75);font-size:.9rem;">This will send all your answers to Google Forms so your teacher can review them.</p>
+    </div>
+  </div>
+
+  <!-- Name check warning -->
+  <div id="name-warning" style="display:none;background:#fdecea;border:2px solid #ef9a9a;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-weight:800;color:#c0392b;">
+    ⚠️ Please type your name in the box at the very top of the page before submitting!
+  </div>
+
+  <!-- Summary preview -->
+  <div style="background:rgba(255,255,255,0.08);border-radius:14px;padding:18px 20px;margin-bottom:18px;">
+    <p style="color:white;font-weight:800;margin-bottom:12px;">📋 Summary of your work (auto-collected):</p>
+    <div style="display:grid;gap:8px;" id="summary-grid">
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.1);border-radius:8px;padding:8px 14px;">
+        <span style="color:#a6e3a1;font-weight:700;">Student Name</span>
+        <span id="sum-name" style="color:white;font-weight:800;">—</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.1);border-radius:8px;padding:8px 14px;">
+        <span style="color:#a6e3a1;font-weight:700;">Starter Score</span>
+        <span id="sum-starter" style="color:white;font-weight:800;">—</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.1);border-radius:8px;padding:8px 14px;">
+        <span style="color:#a6e3a1;font-weight:700;">Hinge Questions Score</span>
+        <span id="sum-hinge" style="color:white;font-weight:800;">—</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.1);border-radius:8px;padding:8px 14px;">
+        <span style="color:#a6e3a1;font-weight:700;">Traffic Light Self-Assessment</span>
+        <span id="sum-tl" style="color:white;font-weight:800;">—</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.1);border-radius:8px;padding:8px 14px;">
+        <span style="color:#a6e3a1;font-weight:700;">Hinge Q1 Answer</span>
+        <span id="sum-hq1" style="color:white;font-weight:800;">—</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.1);border-radius:8px;padding:8px 14px;">
+        <span style="color:#a6e3a1;font-weight:700;">Hinge Q2 Answer</span>
+        <span id="sum-hq2" style="color:white;font-weight:800;">—</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.1);border-radius:8px;padding:8px 14px;">
+        <span style="color:#a6e3a1;font-weight:700;">Hinge Q3 Answer</span>
+        <span id="sum-hq3" style="color:white;font-weight:800;">—</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.1);border-radius:8px;padding:8px 14px;">
+        <span style="color:#a6e3a1;font-weight:700;">Hinge Q4 Answer</span>
+        <span id="sum-hq4" style="color:white;font-weight:800;">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT BUTTON -->
+  <button onclick="submitToGoogleForm()"
+    style="width:100%;padding:16px;border-radius:14px;border:none;background:#a6e3a1;color:#1b5e20;
+    font-family:'Nunito',sans-serif;font-size:1.15rem;font-weight:900;cursor:pointer;
+    transition:all .2s;display:flex;align-items:center;justify-content:center;gap:12px;">
+    🚀 Submit My Work to My Teacher
+  </button>
+  <p style="color:rgba(255,255,255,0.6);font-size:.82rem;text-align:center;margin-top:10px;">
+    This will open Google Forms in a new tab with your answers already filled in. Just click Submit on that page!
+  </p>
+
+</div>
+</div>
+
+<footer>
+  <p>🐍 Python Coding Practice · Year 9 KS3 Computer Science · Created with ❤ for every learner</p>
+</footer>
+
+<!-- ════════════════════════════════════ JAVASCRIPT ════════════════════════════════════ -->
+<script>
+/* ══════════════════════════════════════════════════════
+   STATE — all tracking variables in one place
+══════════════════════════════════════════════════════ */
+let starterScore    = 0;
+let hingeScore      = 0;
+let trafficLightVal = 'Not selected';
+
+// Records which letter (A/B/C/D) each hinge question was answered with
+const hingeRecord = { hq1: 'Not answered', hq2: 'Not answered', hq3: 'Not answered', hq4: 'Not answered' };
+
+// Which button index (0-3) is the correct answer for each hinge question
+const hingeCorrectIndex = { hq1: 1, hq2: 2, hq3: 1, hq4: 2 };  // 0=A, 1=B, 2=C, 3=D
+
+// Explanation shown after each hinge answer
+const hingeExplain = {
+  hq1: 'B is correct! x stores the value "5", so print("The answer is", x) displays: <strong>The answer is 5</strong>',
+  hq2: 'C is correct! Assignment is always <strong>variable = value</strong>. You cannot put the value on the left, and == is for comparing not assigning.',
+  hq3: 'B is correct! <strong>input()</strong> collects what the user types. print() only displays output — it cannot receive input.',
+  hq4: 'C is correct! A comma inside print() separates items and Python <strong>automatically adds a space</strong> between them.'
+};
+
+// Track whether each hinge question has been answered (to prevent double-scoring)
+const hingeAnswered = { hq1: false, hq2: false, hq3: false, hq4: false };
+
+// Track starter questions answered
+let q1done=false, q2done=false, q3done=false, q4done=false;
+
+/* ══════════════════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════════════════ */
+function norm(s){ return (s||'').trim().toLowerCase().replace(/\s+/g,' '); }
+
+function setFb(id, msg, type){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.className = 'feedback ' + type;
+  el.innerHTML = msg;
+}
+
+/* ══════════════════════════════════════════════════════
+   PROGRESS BARS + SUMMARY (called after every change)
+══════════════════════════════════════════════════════ */
+function updateAll(){
+  // progress bar labels
+  document.getElementById('prog-starter').textContent = starterScore + ' / 4';
+  document.getElementById('prog-hinge').textContent   = hingeScore   + ' / 4';
+  document.getElementById('pb-starter').style.width   = (starterScore / 4 * 100) + '%';
+  document.getElementById('pb-hinge').style.width     = (hingeScore   / 4 * 100) + '%';
+
+  // live submission summary panel
+  const name = (document.getElementById('student-name').value || '').trim();
+  document.getElementById('sum-name').textContent    = name || '— not entered yet —';
+  document.getElementById('sum-starter').textContent = starterScore + ' / 4';
+  document.getElementById('sum-hinge').textContent   = hingeScore   + ' / 4';
+  document.getElementById('sum-tl').textContent      = trafficLightVal;
+  document.getElementById('sum-hq1').textContent     = hingeRecord.hq1;
+  document.getElementById('sum-hq2').textContent     = hingeRecord.hq2;
+  document.getElementById('sum-hq3').textContent     = hingeRecord.hq3;
+  document.getElementById('sum-hq4').textContent     = hingeRecord.hq4;
+}
+
+/* ══════════════════════════════════════════════════════
+   STUDENT NAME BANNER
+══════════════════════════════════════════════════════ */
+function updateNameTag(){
+  const n = (document.getElementById('student-name').value || '').trim();
+  document.getElementById('name-tag').textContent = n ? '✅ Hello, ' + n + '!' : '';
+  updateAll();
+}
+
+/* ══════════════════════════════════════════════════════
+   STARTER Q1 — MATCHING
+══════════════════════════════════════════════════════ */
+function checkMatch(){
+  const ans = ['m1','m2','m3','m4'].map(id => (document.getElementById(id).value||'').trim().toUpperCase());
+  // meanings in order: "piece of data"=B, "puts value into box"=C, "gets user input"=D, "named container"=A
+  const ok = ans[0]==='B' && ans[1]==='C' && ans[2]==='D' && ans[3]==='A';
+  if(ok){
+    setFb('fb-match', '✅ Perfect! All correct — A=Variable &nbsp;|&nbsp; B=Value &nbsp;|&nbsp; C=Assignment &nbsp;|&nbsp; D=input()', 'correct');
+    if(!q1done){ q1done=true; starterScore++; updateAll(); }
+  } else {
+    if(ans.every(a=>a!=='')){
+      setFb('fb-match', '❌ Not quite. Try again — think: which term is "a named container"? Which one "puts data into the box"?', 'wrong');
+    }
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   STARTER Q2 — FILL BLANKS SENTENCE
+══════════════════════════════════════════════════════ */
+function checkQ2(){
+  const a = norm(document.getElementById('q2a').value);
+  const b = norm(document.getElementById('q2b').value);
+  const c = norm(document.getElementById('q2c').value);
+  const d = norm(document.getElementById('q2d').value);
+  const ok = a==='variable' && b==='value' && (c==='assignment'||c==='assignment operator') && d==='=';
+  if(ok){
+    setFb('fb-q2', '✅ Excellent! variable → stores a → value, using the → assignment operator → =', 'correct');
+    if(!q2done){ q2done=true; starterScore++; updateAll(); }
+  } else {
+    let hints = [];
+    if(a!=='variable') hints.push('Box 1: <strong>variable</strong>');
+    if(b!=='value') hints.push('Box 2: <strong>value</strong>');
+    if(c!=='assignment'&&c!=='assignment operator') hints.push('Box 3: <strong>assignment</strong>');
+    if(d!=='=') hints.push('Box 4: <strong>=</strong>');
+    setFb('fb-q2', '❌ Check these: ' + hints.join(' | '), 'wrong');
+  }
+}
+function resetQ2(){
+  ['q2a','q2b','q2c','q2d'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('fb-q2').className = 'feedback';
+}
+
+/* ══════════════════════════════════════════════════════
+   STARTER Q3 — COMPLETE INPUT() PROMPT
+══════════════════════════════════════════════════════ */
+function checkQ3(){
+  const v = (document.getElementById('q3').value || '').trim();
+  if(v.length >= 5){
+    setFb('fb-q3', '✅ Good! Your prompt message will be shown to the user when input() runs. Example: <code>"What is your name? "</code>', 'correct');
+    if(!q3done){ q3done=true; starterScore++; updateAll(); }
+  } else {
+    setFb('fb-q3', '❌ Type a prompt string — e.g.  "What is your name? "  (at least 5 characters)', 'wrong');
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   STARTER Q4 — COMPLETE PRINT STATEMENT
+══════════════════════════════════════════════════════ */
+function checkQ4(){
+  const a = norm(document.getElementById('q4a').value);
+  const b = norm(document.getElementById('q4b').value);
+  const aOk = a === 'print';
+  const bOk = b === 'name';
+  if(aOk && bOk){
+    setFb('fb-q4', '✅ Correct! <code>print("Hello, ", name)</code> outputs: <strong>Hello,  Alice</strong>', 'correct');
+    if(!q4done){ q4done=true; starterScore++; updateAll(); }
+  } else {
+    let h = '❌ ';
+    if(!aOk) h += 'First blank → <strong>print</strong>  ';
+    if(!bOk) h += 'Second blank → <strong>name</strong> (the variable, no quotes)';
+    setFb('fb-q4', h, 'wrong');
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   CODING TASKS
+══════════════════════════════════════════════════════ */
+function checkT1(){
+  const v = norm(document.getElementById('t1').value);
+  if(v.includes('print') && v.includes('hello, world!')){
+    setFb('fb-t1', '✅ Correct! <code>print("Hello, World!")</code> — well done!', 'correct');
+  } else if(v.includes('print')){
+    setFb('fb-t1', '🟡 Almost! Make sure the text inside is exactly: <strong>Hello, World!</strong> — capital H, capital W, comma, exclamation mark.', 'wrong');
+  } else {
+    setFb('fb-t1', '❌ Use the print() function — e.g. <code>print("Hello, World!")</code>', 'wrong');
+  }
+}
+
+function checkT2(){
+  const v = norm(document.getElementById('t2').value);
+  if(v.includes('i live in london in england')){
+    setFb('fb-t2', '✅ Correct! Output: <strong>I live in London in England</strong> — the comma in print() adds a space between each item.', 'correct');
+  } else {
+    setFb('fb-t2', '❌ The answer is: <strong>I live in London in England</strong>. The commas separate each item with a space.', 'wrong');
+  }
+}
+
+function checkT3(){
+  const v = norm(document.getElementById('t3').value);
+  const hasPet     = v.includes('pet')      && (v.includes('"dog"')   || v.includes("'dog'"));
+  const hasPetName = v.includes('pet_name') && (v.includes('"buddy"') || v.includes("'buddy'"));
+  const hasPrint   = v.includes('print')    && v.includes('pet')      && v.includes('pet_name');
+  if(hasPet && hasPetName && hasPrint){
+    setFb('fb-t3', '✅ Brilliant! Both variables created and used in print() — great work!', 'correct');
+  } else {
+    let hints = [];
+    if(!hasPet)     hints.push('<code>pet = "dog"</code>');
+    if(!hasPetName) hints.push('<code>pet_name = "Buddy"</code>');
+    if(!hasPrint)   hints.push('print() using both variables');
+    setFb('fb-t3', '❌ Still needed: ' + hints.join(' | '), 'wrong');
+  }
+}
+
+function checkT4(){
+  const a = norm(document.getElementById('t4a').value);
+  const b = norm(document.getElementById('t4b').value);
+  const c = norm(document.getElementById('t4c').value);
+  let score = 0, msg = '';
+  if(a==='ada lovelace'){ score++; msg+='✅ Line A: <strong>Ada Lovelace</strong><br>'; }
+  else { msg+='❌ Line A should be: <strong>Ada Lovelace</strong><br>'; }
+  if(b==='name: ada lovelace'){ score++; msg+='✅ Line B: <strong>Name: Ada Lovelace</strong><br>'; }
+  else { msg+='❌ Line B should be: <strong>Name: Ada Lovelace</strong><br>'; }
+  if(c==='ada was a programmer'){ score++; msg+='✅ Line C: <strong>Ada was a programmer</strong>'; }
+  else { msg+='❌ Line C should be: <strong>Ada was a programmer</strong>'; }
+  setFb('fb-t4', msg, score===3 ? 'correct' : 'wrong');
+}
+
+/* ══════════════════════════════════════════════════════
+   HINGE MCQ — SINGLE CLEAN FUNCTION
+   Fixes: highlights correct answer green even when
+   wrong option is chosen; records choice; no re-declare
+══════════════════════════════════════════════════════ */
+function mcq(clickedBtn, group, result){
+  // Prevent answering twice
+  if(hingeAnswered[group]) return;
+  hingeAnswered[group] = true;
+
+  const container  = document.getElementById(group);
+  const allBtns    = Array.from(container.querySelectorAll('.mcq-btn'));
+  const correctIdx = hingeCorrectIndex[group];
+  const clickedIdx = allBtns.indexOf(clickedBtn);
+
+  // Disable all buttons so nothing else can be clicked
+  allBtns.forEach(b => b.disabled = true);
+
+  // Always highlight the CORRECT answer green
+  allBtns[correctIdx].classList.add('correct-ans');
+  allBtns[correctIdx].querySelector('.letter').style.background = '#2e7d32';
+  allBtns[correctIdx].querySelector('.letter').style.color = 'white';
+
+  // If student chose wrong, also highlight their choice red
+  if(result === 'wrong'){
+    clickedBtn.classList.add('wrong-ans');
+    clickedBtn.querySelector('.letter').style.background = '#c0392b';
+    clickedBtn.querySelector('.letter').style.color = 'white';
+  }
+
+  // Record which letter was chosen (A, B, C or D)
+  const chosenLetter  = String.fromCharCode(65 + clickedIdx);
+  const correctLetter = String.fromCharCode(65 + correctIdx);
+  hingeRecord[group]  = chosenLetter + (result==='correct' ? ' ✅ (correct)' : ' ❌ (correct: ' + correctLetter + ')');
+
+  // Show feedback
+  if(result === 'correct'){
+    setFb('fb-' + group, '✅ ' + hingeExplain[group], 'correct');
+    hingeScore++;
+  } else {
+    setFb('fb-' + group, '❌ Not quite — ' + hingeExplain[group], 'wrong');
+  }
+
+  updateAll();
+}
+
+/* ══════════════════════════════════════════════════════
+   ERROR REVEAL
+══════════════════════════════════════════════════════ */
+function revealError(id, explanation, corrected){
+  setFb('fb-' + id,
+    '👁 <strong>The error:</strong> ' + explanation +
+    '<br><br>✅ <strong>Corrected code:</strong>' +
+    '<pre style="font-family:\'Source Code Pro\',monospace;background:#e8f5e9;color:#1b5e20;' +
+    'padding:10px 14px;border-radius:8px;margin-top:8px;white-space:pre-wrap;">' +
+    corrected + '</pre>',
+    'info'
+  );
+}
+
+/* ══════════════════════════════════════════════════════
+   WORLD PROBLEM MODEL ANSWERS
+══════════════════════════════════════════════════════ */
+function revealWP(fbId, inputId, modelAnswer){
+  setFb(fbId,
+    '👁 <strong>One possible model answer:</strong>' +
+    '<pre style="font-family:\'Source Code Pro\',monospace;background:#1e1e2e;color:#a6e3a1;' +
+    'padding:14px;border-radius:10px;margin-top:10px;overflow-x:auto;white-space:pre-wrap;">' +
+    modelAnswer + '</pre>' +
+    '<p style="margin-top:8px;font-size:.9rem;">⚠️ Your code may look different — there are many correct solutions!</p>',
+    'info'
+  );
+}
+
+/* ══════════════════════════════════════════════════════
+   TRAFFIC LIGHT — SINGLE FUNCTION (no re-declaration)
+══════════════════════════════════════════════════════ */
+function trafficLight(color){
+  const msgs = {
+    red:   '🔴 No problem — talk to your teacher and look back at the cheat sheet. Re-read the key definitions!',
+    amber: '🟡 Good effort! Review any tasks you found tricky and study the colour-coded examples again.',
+    green: '🟢 Fantastic! Challenge yourself with the Space Mission task — what else could you build with print() and input()?'
+  };
+  const types = { red: 'wrong', amber: 'info', green: 'correct' };
+  trafficLightVal = color==='red' ? '🔴 Need more help' : color==='amber' ? '🟡 Mostly get it' : '🟢 Got it!';
+  setFb('fb-tl', msgs[color], types[color]);
+  updateAll();
+}
+
+/* ══════════════════════════════════════════════════════
+   GOOGLE FORM SUBMISSION
+   ─────────────────────────────────────────────────────
+   TEACHER: paste your Google Form pre-fill URL into
+   GOOGLE_FORM_URL below (replace YOUR_PREFILL_URL_HERE).
+   Then replace each entry.XXXXXXXXXX with the real IDs
+   from your pre-filled link.
+   See the setup guide on this page for full instructions.
+══════════════════════════════════════════════════════ */
+
+// ▼ TEACHER: REPLACE THIS with your Google Form pre-fill base URL
+//   Example: "https://docs.google.com/forms/d/e/1FAIpQLSabc123.../viewform"
+//   (use the URL up to and NOT including the ? and parameters)
+const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSciAkO0tPkYVQHUivkJdZe7z4bbL72totrQxnL7Xq9CqU8mxg/viewform?usp=pp_url";
+
+// ▼ TEACHER: REPLACE each entry.XXXXXXXXXX with the real entry IDs from your pre-fill link
+const FORM_FIELDS = {
+  studentName:  "entry.1750834821",   // Q1 in your form
+  starterScore: "entry.407931909",   // Q2
+  hingeScore:   "entry.119953587",   // Q3
+  trafficLight: "entry.1811080550",   // Q4
+  hq1Answer:    "entry.1771652330",   // Q5
+  hq2Answer:    "entry.160838001",   // Q6
+  hq3Answer:    "entry.1609358298",   // Q7
+  hq4Answer:    "entry.84098648"    // Q8
+};
+
+function submitToGoogleForm(){
+  // 1. Check student has entered their name
+  const nameInput = document.getElementById('student-name');
+  const name = (nameInput.value || '').trim();
+
+  if(!name){
+    document.getElementById('name-warning').style.display = 'block';
+    nameInput.focus();
+    nameInput.style.border = '3px solid #c0392b';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  document.getElementById('name-warning').style.display = 'none';
+  nameInput.style.border = '2.5px solid #89b4fa';
+
+  // 2. Check teacher has configured the form URL
+  if(GOOGLE_FORM_URL === "YOUR_PREFILL_URL_HERE"){
+    alert("⚙️ This form hasn't been set up yet — please let your teacher know.");
+    return;
+  }
+
+  // 3. Build the pre-filled URL
+  //    Google Forms pre-fill format: viewform?entry.XXX=value&entry.YYY=value
+  const data = {
+    [FORM_FIELDS.studentName]:  name,
+    [FORM_FIELDS.starterScore]: starterScore + ' out of 4',
+    [FORM_FIELDS.hingeScore]:   hingeScore   + ' out of 4',
+    [FORM_FIELDS.trafficLight]: trafficLightVal,
+    [FORM_FIELDS.hq1Answer]:    hingeRecord.hq1,
+    [FORM_FIELDS.hq2Answer]:    hingeRecord.hq2,
+    [FORM_FIELDS.hq3Answer]:    hingeRecord.hq3,
+    [FORM_FIELDS.hq4Answer]:    hingeRecord.hq4
+  };
+
+  // Build query string manually (avoids URLSearchParams encoding + sign as %2B)
+  const queryString = Object.entries(data)
+    .map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v))
+    .join('&');
+
+  // Strip any existing query from the base URL, then add ours
+  const baseUrl = GOOGLE_FORM_URL.split('?')[0];
+  const finalUrl = baseUrl + '?' + queryString;
+
+  window.open(finalUrl, '_blank');
+}
+
+/* ══════════════════════════════════════════════════════
+   INITIALISE ON PAGE LOAD
+══════════════════════════════════════════════════════ */
+updateAll();
+</script>
+</body>
+</html>
